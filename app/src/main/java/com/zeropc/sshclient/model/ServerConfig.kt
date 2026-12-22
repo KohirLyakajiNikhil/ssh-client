@@ -3,6 +3,7 @@ package com.zeropc.sshclient.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
+import java.io.Serializable
 
 @Entity(tableName = "servers")
 @TypeConverters(Converters::class)
@@ -30,12 +31,14 @@ data class ServerConfig(
     var updatedAt: Long = System.currentTimeMillis(),
     var lastConnectedAt: Long = 0,
     var connectionCount: Int = 0
-)
+) : Serializable
+
 enum class AuthType {
     PASSWORD,
     PUBLIC_KEY,
     KEYBOARD_INTERACTIVE
 }
+
 data class PortForward(
     val type: ForwardType = ForwardType.LOCAL,
     val localPort: Int = 0,
@@ -43,6 +46,7 @@ data class PortForward(
     val remotePort: Int = 0,
     val description: String = ""
 )
+
 enum class ForwardType {
     LOCAL,
     REMOTE,
