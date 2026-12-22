@@ -1,7 +1,6 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.20"
 }
 
 // Release signing comes from the VM keystore via environment variables set by
@@ -16,8 +15,8 @@ android {
         applicationId = "com.zeropc.sshclient"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -89,9 +88,6 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.0.0")
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
     implementation("com.google.code.gson:gson:2.10.1")
-    
-    // kotlinx.serialization for @Serializable
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
     
     // SSH library - sshj with BouncyCastle for Android
     implementation("com.hierynomus:sshj:0.37.0")
