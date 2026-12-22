@@ -3,10 +3,8 @@ package com.zeropc.sshclient.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
-import kotlinx.serialization.Serializable
 
 @Entity(tableName = "servers")
-@Serializable
 @TypeConverters(Converters::class)
 data class ServerConfig(
     @PrimaryKey(autoGenerate = true)
@@ -33,15 +31,11 @@ data class ServerConfig(
     var lastConnectedAt: Long = 0,
     var connectionCount: Int = 0
 )
-
-@Serializable
 enum class AuthType {
     PASSWORD,
     PUBLIC_KEY,
     KEYBOARD_INTERACTIVE
 }
-
-@Serializable
 data class PortForward(
     val type: ForwardType = ForwardType.LOCAL,
     val localPort: Int = 0,
@@ -49,8 +43,6 @@ data class PortForward(
     val remotePort: Int = 0,
     val description: String = ""
 )
-
-@Serializable
 enum class ForwardType {
     LOCAL,
     REMOTE,
