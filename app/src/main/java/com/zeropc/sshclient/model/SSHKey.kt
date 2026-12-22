@@ -2,10 +2,8 @@ package com.zeropc.sshclient.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.Serializable
 
 @Entity(tableName = "ssh_keys")
-@Serializable
 data class SSHKey(
     @PrimaryKey(autoGenerate = true)
     var id: Long = 0,
@@ -19,16 +17,12 @@ data class SSHKey(
     var updatedAt: Long = System.currentTimeMillis(),
     var source: KeySource = KeySource.IMPORTED
 )
-
-@Serializable
 enum class KeyType {
     RSA,
     ED25519,
     ECDSA,
     DSA
 }
-
-@Serializable
 enum class KeySource {
     GENERATED,
     IMPORTED
